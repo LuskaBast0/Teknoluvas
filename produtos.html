@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
@@ -62,7 +63,7 @@
         .section-title {
             font-size: 2.25rem;
             font-weight: 800;
-            margin-bottom: 1.5rem;
+            margin-bottom: 3rem;
         }
         
         .section-title .highlight {
@@ -112,18 +113,20 @@
             background-color: var(--color-text-primary);
             transform: scale(1.05);
         }
-
-        .btn-secondary {
-            background-color: transparent;
-            color: var(--color-text-secondary);
-            border: 2px solid var(--color-text-secondary);
-        }
-
-        .btn-secondary:hover:not(:disabled) {
-            background-color: var(--color-text-secondary);
-            color: var(--color-white);
-        }
         
+        /* Animação de Rolagem */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         .sr-only {
             position: absolute;
             width: 1px;
@@ -464,12 +467,11 @@
 
         .category-sidebar-list {
             list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
         }
-        
-        .category-sidebar-list li {
-            transition: opacity 0.3s ease, transform 0.3s ease;
-        }
-        
+
         .category-sidebar-list a {
             display: flex;
             justify-content: space-between;
@@ -491,8 +493,7 @@
         .category-sidebar-list a.active {
             background-color: var(--color-primary);
             color: var(--color-white);
-            box-shadow: 0 2px 4px rgba(0, 82, 155, 0.2);
-            transform: translateX(5px);
+            transform: scale(1.02);
         }
 
         .category-sidebar-list a .item-count {
@@ -515,34 +516,10 @@
             width: 100%;
         }
         
-        .product-category-section {
-             transition: opacity 0.4s ease, height 0.4s ease, margin 0.4s ease, padding 0.4s ease;
-             overflow: hidden;
-        }
-        
-        .product-category-section.hidden {
-            opacity: 0;
-            height: 0 !important;
-            padding-top: 0;
-            padding-bottom: 0;
-            margin-bottom: 0;
-            border-bottom: none;
-        }
-        
         .products-main-content > section:not(:last-child) {
             margin-bottom: 3rem;
             padding-bottom: 3rem;
             border-bottom: 1px dashed #d1d5db;
-        }
-
-        #no-products-message {
-            text-align: center;
-            padding: 4rem 1rem;
-            background-color: var(--color-white);
-            border-radius: 0.75rem;
-            color: var(--color-text-secondary);
-            font-size: 1.125rem;
-            display: none; /* Hidden by default */
         }
 
 
@@ -552,7 +529,7 @@
             }
             .category-sidebar {
                 position: sticky;
-                top: 120px; /* Header height + margin */
+                top: 100px; /* Header height + margin */
                 width: 280px;
                 flex-shrink: 0;
             }
@@ -567,10 +544,9 @@
         /* ============================================= */
         .product-filters {
             background-color: var(--color-white);
-            padding: 1.5rem;
+            padding-bottom: 2rem;
             border-radius: 0.75rem;
             margin-bottom: 2rem;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
         }
         
         .filter-grid {
@@ -592,13 +568,10 @@
             border: none;
             cursor: pointer;
             font-family: inherit;
-            padding: 0.5rem;
-            border-radius: 0.5rem;
         }
 
         .filter-btn:hover {
             transform: translateY(-5px);
-            background-color: #f9fafb;
         }
 
         .filter-icon-wrapper {
@@ -611,7 +584,7 @@
             align-items: center;
             border: 3px solid transparent;
             background-color: #111;
-            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzEzMTMxMyI+PC9yZWN0PjxwYXRoIGQ9Ik0zMyAxMDBMNjcgMEwxMDAgNzEiIGZpbGw9IiMwRjBGMEYiPjwvcGF0aD48cGF0aCBkPSJNNjcgMEwzMyAxMDBMMCA3MSIgZmlsbD0iIzEwMTAxMCI+PC9wYXRoPjxwYXRoIGQ9Ik0xMDAgNzFMMzMgMTAwTDUwIDc1IiBmaWxsPSIjMGIwYjBiIj48L3BhdGg+PHBhdGggZD0iTTAgNzFMNjcgMEw1MCAyNSIgZmlsbD0iIzA4MDgwOCI+PC9wYXRoPjwvc3ZnPg==');
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzEzMTMxMyI+PC9yZWN0PjxwYXRoIGQ9Ik0zMyAxMDBMNjcgMEwxMDAgNzEiIGZpbGw9IiMwRjBGMEYiPjwvcGF0aD48cGF0aCBkPSJNNjcgMEwzMyAxMDBMMCA3MSIgZmlsbD0iIzEwMTAxMCI+PC9wYXRoPjxwYXRoIGQ9Ik0xMDAgNzFMMzMgMTAwTDUwIDc1IiBmaWxsPSIjMGIwYjBiIj48L3BhdGggZD0iTTAgNzFMNjcgMEw1MCAyNSIgZmlsbD0iIzA4MDgwOCI+PC9wYXRoPjwvc3ZnPg==');
             background-size: cover;
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
             transition: border-color 0.3s ease, transform 0.3s ease;
@@ -654,7 +627,14 @@
             display: flex;
             flex-direction: column;
             transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+            cursor: pointer;
             opacity: 1;
+        }
+
+        .product-card.hidden {
+            display: none;
+            opacity: 0;
+            transform: scale(0.9);
         }
 
         .product-card:hover {
@@ -676,65 +656,485 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.4s ease;
         }
-        .product-card:hover .product-card-image {
-            transform: scale(1.05);
+        
+        .product-tags-wrapper {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            align-items: flex-start;
+        }
+        
+        .product-spec-tag {
+            color: var(--color-white);
+            padding: 0.25rem 0.6rem;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            font-weight: 700;
         }
 
+        .product-spec-tag.tag-mais-vendido { background-color: #f59e0b; }
+        .product-spec-tag.tag-novo { background-color: #3b82f6; }
+        .product-spec-tag.tag-promocao { background-color: #ef4444; }
+        .product-spec-tag.tag-antichamas { background-color: #f97316; }
+        .product-spec-tag.tag-nr10 { background-color: #8b5cf6; }
+        .product-spec-tag.tag-soldador { background-color: #4b5563; }
+        .product-spec-tag.tag-uv { background-color: #22c55e; }
+        
         .product-card-content {
-            padding: 1.5rem;
+            padding: 1rem 1.5rem 1.5rem;
+            text-align: center;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
         }
         
         .product-card-content h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            min-height: 2.5em; /* Two lines of text */
-        }
-        
-        .product-card-content p {
-            color: var(--color-text-secondary);
-            flex-grow: 1;
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin: 0;
             margin-bottom: 1rem;
-            font-size: 0.9rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;  
-            overflow: hidden;
+            flex-grow: 1;
         }
 
         .product-card-actions {
             margin-top: auto;
-            padding-top: 1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
         }
-        
+
         .product-card-actions .btn {
             width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* Estilos do Modal de Produto */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            background-color: var(--color-white);
+            border-radius: 0.75rem;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            z-index: 1000;
+            transform: translate(-50%, -50%) scale(0.95);
+            opacity: 0;
+            visibility: hidden;
+            transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-close-button {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            line-height: 1;
+            padding: 0.5rem;
+            z-index: 10;
+        }
+
+        .modal-content {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+
+        .modal-gallery {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+        }
+
+        #modal-main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0.75rem 0.75rem 0 0;
+        }
+
+        .modal-details {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .modal-title-wrapper {
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        #modal-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        #modal-product-id {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            background-color: var(--color-background-light);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+
+        #modal-description {
+            color: var(--color-text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-details h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--color-background-light);
+        }
+
+        #modal-features-list {
+            list-style: none;
+            color: var(--color-text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        #modal-features-list li {
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        #modal-features-list li:not(:last-child) { margin-bottom: 0.5rem; }
+
+        #modal-features-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        #modal-color-swatches-container { margin-bottom: 2rem; }
+
+        .modal-color-swatches-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-color-swatches {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .modal-color-swatch {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 50%;
+            border: 2px solid #e5e7eb;
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.2s;
+            padding: 2px;
+            background: none;
+        }
+        .modal-color-swatch:hover {
+            transform: scale(1.1);
+        }
+        
+        .modal-color-swatch.active {
+            border-color: var(--color-primary);
+        }
+        
+        .modal-color-swatch-inner {
+             width: 100%;
+             height: 100%;
+             border-radius: 50%;
+             box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+        }
+        
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+            margin-top: auto;
+            padding-top: 1.5rem;
+        }
+
+        #modal-add-to-cart-btn {
+            width: 100%;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        /* Estilos do Drawer (Orçamento) */
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s;
+        }
+        
+        .drawer-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background-color: var(--color-white);
+            box-shadow: -2px 0 8px rgba(0, 0, 0, 0.15);
+            z-index: 999;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .drawer.active {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .drawer-header h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .drawer-close-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+        
+        .drawer-close-button .icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: var(--color-text-secondary);
+        }
+        
+        .drawer-body {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .cart-empty-message {
+            text-align: center;
+            color: var(--color-text-secondary);
+            padding-top: 4rem;
+        }
+
+        .cart-items { list-style: none; }
+        
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 0.375rem;
+        }
+        
+        .cart-item-details { flex-grow: 1; }
+        
+        .cart-item-details h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .quantity-btn {
+            background-color: #e5e7eb;
+            border: none;
+            border-radius: 50%;
+            width: 1.75rem;
+            height: 1.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .quantity-btn:hover { background-color: #d1d5db; }
+
+        .cart-footer { padding: 1.5rem; border-top: 1px solid #e5e7eb; }
+        
+        .budget-observations textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 80px;
+            margin-top: 1rem;
+        }
+
+        #guest-info-form .form-group { margin-bottom: 0.75rem; }
+        
+        .form-group { margin-bottom: 1.25rem; position: relative; }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 2px rgba(0, 82, 155, 0.2);
+        }
+
+        .form-group input.invalid {
+            border-color: var(--color-error);
+            box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+        }
+
+        .form-error-message {
+            color: var(--color-error);
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.25rem;
+            min-height: 1.2em;
+        }
+        
+        .cart-checkout-button { width: 100%; padding: 1rem; font-size: 1rem; }
+        
+        .fly-to-cart-clone {
+            position: fixed;
+            z-index: 1001;
+            border-radius: 0.5rem;
+            transition: all 0.8s cubic-bezier(0.5, 0, 1, 0.5);
+            pointer-events: none;
+            object-fit: cover;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000000;
+            color: #d1d5db;
+            padding-top: 5rem;
+        }
+
+        .footer-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; }
+
+        .footer-column .logo {
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .footer-column > p { color: #9ca3af; line-height: 1.7; max-width: 320px; }
+
+        .footer-column h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--color-white);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-links { list-style: none; }
+        .footer-links li:not(:last-child) { margin-bottom: 0.75rem; }
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease, padding-left 0.3s ease;
+        }
+        .footer-links a:hover { color: var(--color-primary); padding-left: 0.5rem; }
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding: 2rem 0;
+            margin-top: 4rem;
             text-align: center;
         }
+        .footer-bottom p { font-size: 0.875rem; color: #9ca3af; margin: 0; }
 
-        @media (min-width: 640px) {
-            .products-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-        @media (min-width: 1024px) {
-            .products-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        /* ============================================= */
-        /*               PRODUCT MODAL STYLES            */
-        /* ============================================= */
-        .modal-overlay {
+        /* Search */
+        .search-overlay {
             position: fixed;
             top: 0;
             left: 0;
@@ -742,227 +1142,185 @@
             height: 100%;
             background-color: rgba(17, 24, 39, 0.7);
             backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
             z-index: 1000;
             opacity: 0;
             visibility: hidden;
             transition: opacity 0.3s ease, visibility 0.3s;
             display: flex;
             justify-content: center;
-            align-items: center;
-            padding: 1rem;
+            padding-top: 10vh;
         }
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-        .modal {
+
+        .search-overlay.active { opacity: 1; visibility: visible; }
+
+        .search-modal {
+            width: 100%;
+            max-width: 600px;
             background-color: var(--color-white);
             border-radius: 0.75rem;
             box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
-            width: 100%;
-            max-width: 800px;
-            max-height: 90vh;
             display: flex;
             flex-direction: column;
-            transform: scale(0.95);
+            height: fit-content;
+            max-height: 70vh;
+            transform: scale(0.95) translateY(-10px);
             transition: transform 0.3s ease;
         }
-        .modal-overlay.active .modal {
-            transform: scale(1);
-        }
-        .modal-header {
+
+        .search-overlay.active .search-modal { transform: scale(1) translateY(0); }
+        .search-header {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            padding: 1rem 1.5rem;
+            padding: 0.75rem 1rem;
             border-bottom: 1px solid #e5e7eb;
         }
-        .modal-header h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
-        }
-        .modal-close-button {
-            background: none; border: none; cursor: pointer; padding: 0.5rem;
-        }
-        .modal-body {
-            overflow-y: auto;
-            padding: 1.5rem;
-        }
-        .modal-content-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
-        }
-        .modal-image-gallery img {
-            width: 100%;
-            aspect-ratio: 1/1;
-            object-fit: cover;
-            border-radius: 0.5rem;
-        }
-        .modal-color-swatches {
+        .search-input-wrapper {
+            flex-grow: 1;
+            position: relative;
             display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
+            align-items: center;
         }
-        .modal-color-swatch {
-            width: 3rem; height: 3rem; border-radius: 50%; border: 3px solid transparent; cursor: pointer; transition: all 0.2s; padding: 2px;
-        }
-        .modal-color-swatch.active { border-color: var(--color-primary); }
-        .modal-color-swatch-inner { width: 100%; height: 100%; border-radius: 50%; box-shadow: inset 0 0 5px rgba(0,0,0,0.1); }
-
-        .modal-product-details p {
+        .search-input-wrapper .icon {
+            position: absolute;
+            left: 0.5rem;
+            width: 1.25rem;
+            height: 1.25rem;
             color: var(--color-text-secondary);
-            margin-bottom: 1.5rem;
-        }
-        .modal-product-features {
-            list-style: none;
-            margin-top: 1.5rem; display: grid; gap: 1rem;
-        }
-        .modal-product-features li {
-            display: flex; align-items: flex-start; gap: 0.75rem;
-        }
-        .modal-product-features .icon {
-            width: 1.25rem; height: 1.25rem; color: var(--color-primary); flex-shrink: 0; margin-top: 0.125rem;
-        }
-        .modal-footer {
-            padding: 1.5rem; border-top: 1px solid #e5e7eb; display: flex; flex-direction: column; gap: 0.75rem;
+            pointer-events: none;
         }
 
+        #search-input {
+            width: 100%;
+            font-size: 1rem;
+            padding: 0.75rem 0.75rem 0.75rem 2.25rem;
+            border: none;
+            outline: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        .search-close-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            margin-left: 0.5rem;
+            border-radius: 9999px;
+            transition: background-color 0.2s;
+        }
+        .search-close-button:hover { background-color: #f3f4f6; }
+        .search-close-button .icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: var(--color-text-secondary);
+        }
+        .search-results-wrapper { overflow-y: auto; padding: 0.5rem; }
+        #search-results-list { list-style: none; }
+        .search-result-item a {
+            display: block;
+            padding: 0.75rem 1rem;
+            text-decoration: none;
+            color: var(--color-text-primary);
+            border-radius: 0.375rem;
+            transition: background-color 0.2s;
+        }
+
+        .search-result-item a:hover,
+        .search-result-item a:focus {
+            background-color: var(--color-background-light);
+            color: var(--color-primary);
+            outline: none;
+        }
+
+        .search-result-item .title { font-weight: 600; }
+        .search-result-item .context {
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+            margin-top: 0.125rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .search-no-results {
+            padding: 2rem 1rem;
+            text-align: center;
+            color: var(--color-text-secondary);
+        }
+        
+        .search-highlight {
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 0 0 3px var(--color-primary);
+            transform: scale(1.01);
+            border-radius: 0.75rem;
+        }
+
+        /* Media Queries */
         @media (min-width: 768px) {
-            .modal-content-grid { grid-template-columns: 1fr 1fr; }
-            .modal-footer { flex-direction: row; }
-            .modal-footer .btn { width: 50%; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .modal-content { grid-template-columns: 45% 55%; align-items: start; }
+            #modal-main-image { border-radius: 0.75rem 0 0 0.75rem; }
+            .modal-details { align-self: stretch; }
+            .modal-actions { grid-template-columns: 1fr 1fr; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 4rem; }
+        }
+
+        @media (min-width: 1024px) {
+            .products-grid { grid-template-columns: repeat(3, 1fr); }
+            .footer-grid { grid-template-columns: 3fr 2fr 3fr; }
+        }
+        
+        @media (min-width: 1280px) {
+            .products-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .filter-grid { gap: 1rem; justify-content: space-around; }
+            .filter-btn { width: 100px; }
+            .filter-icon-wrapper { width: 80px; height: 80px; }
+            .filter-icon-wrapper svg { width: 40px; height: 40px; }
+        }
+        @media (max-width: 480px) {
+             .filter-grid { gap: 1.5rem 1rem; }
+            .filter-btn { width: calc(33.33% - 1rem); }
+             .filter-icon-wrapper { width: 70px; height: 70px; }
+             .filter-icon-wrapper svg { width: 35px; height: 35px; }
+            .filter-name { font-size: 0.8rem; }
         }
 
     </style>
 </head>
 <body>
     
-    <!-- HEADER (Identical to index.html, will be managed by JS) -->
+    <!-- ============================================= -->
+    <!--                    HEADER                     -->
+    <!-- ============================================= -->
     <header>
-        <!-- Header content will be dynamically inserted here by script -->
-    </header>
-
-    <main>
-        <section class="section-padding">
-            <div class="container">
-                <div class="products-page-container">
-                    <!-- ========================== -->
-                    <!--     CATEGORY SIDEBAR       -->
-                    <!-- ========================== -->
-                    <aside class="category-sidebar">
-                        <h3>Categorias</h3>
-                        <ul class="category-sidebar-list">
-                            <li><a href="#todos" class="category-link active" data-category="todos">Todos os Produtos <span class="item-count">0</span></a></li>
-                            <li><a href="#capacetes" class="category-link" data-category="capacetes">Capacetes <span class="item-count">0</span></a></li>
-                            <li><a href="#luvas" class="category-link" data-category="luvas">Luvas <span class="item-count">0</span></a></li>
-                            <li><a href="#sapatos" class="category-link" data-category="sapatos">Calçados <span class="item-count">0</span></a></li>
-                            <li><a href="#blusas" class="category-link" data-category="blusas">Vestimentas <span class="item-count">0</span></a></li>
-                            <li><a href="#calcas" class="category-link" data-category="calcas">Calças <span class="item-count">0</span></a></li>
-                            <li><a href="#oculos" class="category-link" data-category="oculos">Proteção Ocular <span class="item-count">0</span></a></li>
-                            <li><a href="#respiratoria" class="category-link" data-category="respiratoria">Proteção Respiratória <span class="item-count">0</span></a></li>
-                            <li><a href="#auditiva" class="category-link" data-category="auditiva">Proteção Auditiva <span class="item-count">0</span></a></li>
-                        </ul>
-                    </aside>
-
-                    <!-- ========================== -->
-                    <!--      MAIN CONTENT        -->
-                    <!-- ========================== -->
-                    <div class="products-main-content">
-                        <!-- Filters -->
-                        <div class="product-filters">
-                            <div class="filter-grid">
-                                <button class="filter-btn" data-filter="antichamas">
-                                    <div class="filter-icon-wrapper">
-                                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.6,2.6C13.6,2.6,12,0,12,0S10.4,2.6,10.4,2.6c-2.6,2.3-3.1,5.6-1.5,7.9c1.6,2.3,4.5,3.1,4.5,3.1s2.9-0.8,4.5-3.1C19.9,8.2,16.2,4.9,13.6,2.6z M12,11.5c-0.8,0-1.5-0.7-1.5-1.5s0.7-1.5,1.5-1.5s1.5,0.7,1.5,1.5S12.8,11.5,12,11.5z"/><path d="M19.9,13.3c-0.4-0.4-1-0.4-1.4,0s-0.4,1,0,1.4c1.1,1.1,1.8,2.6,1.8,4.2c0,1.2-0.4,2.3-1,3.3c-0.3,0.5-0.1,1.1,0.4,1.4c0.5,0.3,1.1,0.1,1.4-0.4c0.8-1.2,1.2-2.6,1.2-4.1C22.3,16.5,21.4,14.7,19.9,13.3z"/><path d="M4.1,13.3c-1.4,1.4-2.3,3.2-2.3,5.1c0,1.5,0.4,2.9,1.2,4.1c0.3,0.5,0.9,0.7,1.4,0.4c0.5-0.3,0.7-0.9,0.4-1.4c-0.6-1-1-2.1-1-3.3c0-1.6,0.7-3.1,1.8-4.2c0.4-0.4,0.4-1,0-1.4S4.5,12.9,4.1,13.3z"/></svg>
-                                    </div>
-                                    <span class="filter-name">Antichamas</span>
-                                </button>
-                                <button class="filter-btn" data-filter="nr-10">
-                                    <div class="filter-icon-wrapper">
-                                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/></svg>
-                                    </div>
-                                    <span class="filter-name">NR-10</span>
-                                </button>
-                                <button class="filter-btn" data-filter="impermeavel">
-                                    <div class="filter-icon-wrapper">
-                                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12,2C6.5,2,2,6.5,2,12s4.5,10,10,10s10-4.5,10-10S17.5,2,12,2z M12,20c-4.4,0-8-3.6-8-8s3.6-8,8-8s8,3.6,8,8S16.4,20,12,20z"/><path d="M14.6,8.2c-0.4-0.3-1-0.2-1.3,0.2L9.5,13.5l-1.8-1.8c-0.4-0.4-1-0.4-1.4,0s-0.4,1,0,1.4l2.5,2.5c0.2,0.2,0.5,0.3,0.7,0.3s0.5-0.1,0.7-0.3l4-5C15,9.2,14.9,8.5,14.6,8.2z" style="display:none;"/><path d="M7.7,15.7C7.5,15.9,7.2,16,7,16s-0.5-0.1-0.7-0.3c-1.2-1.2-1.8-2.7-1.8-4.3c0-1.2,0.4-2.3,1-3.3c0.3-0.5,0.1-1.1-0.4-1.4c-0.5-0.3-1.1-0.1-1.4,0.4c-0.8,1.2-1.2,2.6-1.2,4.1c0,2,0.8,3.8,2.3,5.1c0.4,0.4,1,0.4,1.4,0s0.4-1,0-1.4L7.7,15.7z"/><path d="M12,18c-0.8,0-1.6-0.1-2.3-0.4c-0.5-0.2-1.1,0-1.3,0.5s0,1.1,0.5,1.3C10,20,11,20.2,12,20.2c2,0,3.8-0.8,5.1-2.3c0.4-0.4,0.4-1,0-1.4s-1-0.4-1.4,0C14.7,17.4,13.4,18,12,18z"/></svg>
-                                    </div>
-                                    <span class="filter-name">Impermeável</span>
-                                </button>
-                                <button class="filter-btn" data-filter="antiestatico">
-                                    <div class="filter-icon-wrapper">
-                                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12,2C6.5,2,2,6.5,2,12s4.5,10,10,10s10-4.5,10-10S17.5,2,12,2z M16.9,15.5l-3.4-2V7h-3v7.4l4,2.3L16.9,15.5z"/></svg>
-                                    </div>
-                                    <span class="filter-name">Antiestático</span>
-                                </button>
-                            </div>
-                            <div id="clear-filter-container" style="display: none; text-align: center; margin-top: 1.5rem;">
-                                <button id="clear-filters-btn" class="btn btn-secondary">Limpar Filtro</button>
-                            </div>
-                        </div>
-
-                        <!-- Product Sections (to be populated by JS) -->
-                        <div id="product-sections-wrapper">
-                            <!-- JS will create sections here -->
-                        </div>
-                        
-                        <div id="no-products-message">
-                            <h3>Nenhum produto encontrado</h3>
-                            <p>Tente ajustar seus filtros ou selecionar outra categoria.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- FOOTER (Identical to index.html, will be managed by JS) -->
-    <footer>
-        <!-- Footer content will be dynamically inserted here by script -->
-    </footer>
-    
-    <!-- DRAWER (Identical to index.html, will be managed by JS) -->
-    <div id="cart-drawer-overlay" class="drawer-overlay"></div>
-    <aside id="cart-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title"></aside>
-
-    <!-- SEARCH MODAL (Identical to index.html, will be managed by JS) -->
-    <div id="search-overlay" class="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-modal-title"></div>
-    
-    <!-- TOAST NOTIFICATION -->
-    <div id="toast" class="toast-notification" role="alert" aria-live="assertive"></div>
-
-    <!-- PRODUCT DETAIL MODAL -->
-    <div id="product-modal-overlay" class="modal-overlay">
-        <div id="product-modal" class="modal">
-            <!-- Modal content is generated by JS -->
-        </div>
-    </div>
-
-    <!-- TEMPLATES for dynamic content -->
-    <template id="header-template">
         <div class="header-top">
             <div class="container">
                 <a href="index.html" class="logo-link">
                     <span class="logo-text">TEKNOLUVAS</span>
                 </a>
+
                 <div class="search-container">
-                    <input type="search" id="header-search-input" placeholder="Encontre tudo aqui, o que está procurando?">
+                    <input type="search" id="header-search-input" placeholder="Procure por nome, característica ou ID do produto">
                     <button class="search-button" aria-label="Buscar" id="search-toggle-button">
                         <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
                         </svg>
                     </button>
                 </div>
+
                 <div class="header-top-controls">
                     <button id="cart-button" class="cart-control" aria-label="Abrir orçamento" aria-controls="cart-drawer">
                         <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.658-.463 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
                         </svg>
-                        <div class="cart-text-wrapper"><span>Orçamento</span></div>
+                        <div class="cart-text-wrapper">
+                            <span>Orçamento</span>
+                        </div>
                          <span id="cart-badge" class="cart-badge">0</span>
                     </button>
+                    <!-- Botão do Menu Mobile -->
                     <button id="menu-button" class="menu-toggle" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false">
                         <svg id="menu-open-icon" class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
                         <svg id="menu-close-icon" class="icon" style="display: none;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
@@ -970,344 +1328,358 @@
                 </div>
             </div>
         </div>
-    </template>
+        <div class="header-bottom">
+            <div class="container">
+                <ul class="category-navigation">
+                    <li><a href="#calcas">Calças</a></li>
+                    <li><a href="#blusas">Blusas</a></li>
+                    <li><a href="#luvas">Luvas</a></li>
+                    <li><a href="#sapatos">Calçados</a></li>
+                    <li><a href="#capacetes">Capacetes</a></li>
+                </ul>
+            </div>
+        </div>
+         <!-- Menu Mobile -->
+        <div id="mobile-menu" class="mobile-menu">
+            <a href="index.html">Início</a>
+            <a href="#calcas">Calças de Segurança</a>
+            <a href="#blusas">Blusas e Camisas</a>
+            <a href="#luvas">Luvas de Proteção</a>
+            <a href="#sapatos">Calçados de Segurança</a>
+            <a href="#capacetes">Capacetes de Proteção</a>
+        </div>
+    </header>
 
+    <main class="section-padding">
+        <div class="container">
+            <h2 class="section-title text-center scroll-animate">Nossos <span class="highlight">Produtos</span></h2>
+            <p class="text-center scroll-animate" style="max-width: 800px; margin: -2rem auto 4rem; color: var(--color-text-secondary);">
+                Explore nossa linha completa de Equipamentos de Proteção Individual. Use o menu para navegar ou filtre por características específicas.
+            </p>
+
+            <div class="products-page-container">
+                <!-- Sidebar de Categorias -->
+                <aside id="category-sidebar" class="category-sidebar">
+                    <h3>Categorias</h3>
+                    <ul id="category-list" class="category-sidebar-list">
+                        <!-- Gerado via JS -->
+                    </ul>
+                </aside>
+
+                <!-- Conteúdo Principal dos Produtos -->
+                <div class="products-main-content">
+                    <!-- Filtros -->
+                    <section id="product-filters" class="product-filters">
+                         <p style="text-align: center; color: var(--color-text-secondary); margin-bottom: 2rem;">Filtre por característica para encontrar o EPI ideal para sua necessidade.</p>
+                        <div id="filter-grid" class="filter-grid">
+                            <button class="filter-btn active" data-filter="all">
+                                <div class="filter-icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3,11H5.5V8.5H3M3,15.5H5.5V13H3M3,20H5.5V17.5H3M8,11H10.5V8.5H8M8,15.5H10.5V13H8M8,20H10.5V17.5H8M13,11H15.5V8.5H13M13,15.5H15.5V13H13M13,20H15.5V17.5H13M18,11H20.5V8.5H18M18,15.5H20.5V13H18M18,20H20.5V17.5H18M3,4H20.5V6.5H3V4Z" /></svg></div>
+                                <span class="filter-name">Todos</span>
+                            </button>
+                            <!-- Outros filtros serão gerados via JS -->
+                        </div>
+                    </section>
+                    
+                    <!-- Seção de Produtos - Calças -->
+                    <section id="calcas" data-category="Calças">
+                        <h3 class="section-title text-center"><span class="highlight">Calças</span> de Segurança</h3>
+                        <div id="calcas-grid" class="products-grid">
+                            <!-- Produtos desta categoria serão inseridos aqui -->
+                        </div>
+                    </section>
+
+                    <!-- Seção de Produtos - Blusas -->
+                    <section id="blusas" data-category="Blusas">
+                        <h3 class="section-title text-center"><span class="highlight">Blusas</span> e Camisas</h3>
+                        <div id="blusas-grid" class="products-grid">
+                             <!-- Produtos desta categoria serão inseridos aqui -->
+                        </div>
+                    </section>
+
+                    <!-- Seção de Produtos - Luvas -->
+                    <section id="luvas" data-category="Luvas">
+                        <h3 class="section-title text-center"><span class="highlight">Luvas</span> de Proteção</h3>
+                        <div id="luvas-grid" class="products-grid">
+                            <!-- Produtos desta categoria serão inseridos aqui -->
+                        </div>
+                    </section>
+
+                    <!-- Seção de Produtos - Calçados -->
+                    <section id="sapatos" data-category="Calçados">
+                        <h3 class="section-title text-center"><span class="highlight">Calçados</span> de Segurança</h3>
+                        <div id="sapatos-grid" class="products-grid">
+                            <!-- Produtos desta categoria serão inseridos aqui -->
+                        </div>
+                    </section>
+                    
+                    <!-- Seção de Produtos - Capacetes -->
+                    <section id="capacetes" data-category="Capacetes">
+                        <h3 class="section-title text-center"><span class="highlight">Capacetes</span> de Proteção</h3>
+                        <div id="capacetes-grid" class="products-grid">
+                            <!-- Produtos desta categoria serão inseridos aqui -->
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- ============================================= -->
+    <!--                     FOOTER                    -->
+    <!-- ============================================= -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: About -->
+                <div class="footer-column">
+                    <a href="index.html" class="logo gradient-text">TEKNOLUVAS</a>
+                    <p>Sua parceira em segurança do trabalho. Fornecemos EPIs de alta qualidade para proteger o que mais importa: sua equipe.</p>
+                </div>
+
+                <!-- Column 2: Links -->
+                <div class="footer-column">
+                    <h4>Navegação</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="produtos.html">Produtos</a></li>
+                        <li><a href="index.html#testimonials">Depoimentos</a></li>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Contact Info -->
+                 <div class="footer-column">
+                    <h4>Contato</h4>
+                    <p>Entre em contato conosco para tirar dúvidas ou solicitar um orçamento personalizado.</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 TEKNOLUVAS. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- ============================================= -->
+    <!--          DRAWER (ORÇAMENTO/CARRINHO)          -->
+    <!-- ============================================= -->
+    <div id="cart-drawer-overlay" class="drawer-overlay"></div>
+    <aside id="cart-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+        <div class="drawer-header">
+            <h3 id="cart-drawer-title">Meu Orçamento</h3>
+            <button id="cart-close-button" class="drawer-close-button" aria-label="Fechar orçamento">
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <div id="cart-body" class="drawer-body">
+            <!-- Conteúdo do carrinho será injetado aqui -->
+        </div>
+        <div id="cart-footer" class="cart-footer" style="display: none;">
+            <div id="guest-info-form">
+                <div class="form-group">
+                    <label for="guest-name">Seu Nome</label>
+                    <input type="text" id="guest-name" placeholder="Nome Completo" required>
+                    <p id="name-error" class="form-error-message"></p>
+                </div>
+                <div class="form-group">
+                    <label for="guest-email">Seu E-mail</label>
+                    <input type="email" id="guest-email" placeholder="email@exemplo.com" required>
+                    <p id="email-error" class="form-error-message"></p>
+                </div>
+                <div class="form-group">
+                    <label for="guest-phone">Seu Telefone (WhatsApp)</label>
+                    <input type="tel" id="guest-phone" placeholder="(XX) XXXXX-XXXX" required>
+                    <p id="phone-error" class="form-error-message"></p>
+                </div>
+            </div>
+            <button id="cart-checkout-button" class="btn btn-primary cart-checkout-button">Solicitar Orçamento</button>
+        </div>
+    </aside>
+
+    <!-- ============================================= -->
+    <!--               MODAL DE PESQUISA               -->
+    <!-- ============================================= -->
+    <div id="search-overlay" class="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+        <div class="search-modal">
+            <h2 id="search-modal-title" class="sr-only">Pesquisa Rápida</h2>
+            <div class="search-header">
+                <div class="search-input-wrapper">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Busque por capacetes, luvas, botas..." autocomplete="off">
+                </div>
+                <button id="search-close-button" class="search-close-button" aria-label="Fechar pesquisa">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="search-results-wrapper">
+                <ul id="search-results-list">
+                    <!-- Resultados da busca serão injetados aqui -->
+                </ul>
+                <div id="search-no-results" class="search-no-results" style="display: none;">
+                    <p>Nenhum resultado encontrado.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ============================================= -->
+    <!--             MODAL DE PRODUTO                  -->
+    <!-- ============================================= -->
+    <div id="product-modal-overlay" class="modal-overlay"></div>
+    <div id="product-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button id="modal-close-button" class="modal-close-button" aria-label="Fechar detalhes do produto">&times;</button>
+        <div class="modal-content">
+            <div class="modal-gallery">
+                <img id="modal-main-image" src="" alt="Imagem do produto">
+            </div>
+            <div class="modal-details">
+                <div class="modal-title-wrapper">
+                    <h2 id="modal-title">Nome do Produto</h2>
+                    <span id="modal-product-id">ID: </span>
+                </div>
+                <p id="modal-description">Descrição do produto...</p>
+                
+                <h3>Características Principais</h3>
+                <ul id="modal-features-list">
+                    <!-- Características do produto aqui -->
+                </ul>
+                
+                <div id="modal-color-swatches-container" style="display: none;">
+                    <p class="modal-color-swatches-title">Cores Disponíveis:</p>
+                    <div id="modal-color-swatches" class="modal-color-swatches">
+                        <!-- Amostras de cores aqui -->
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                     <a href="https://caepi.mte.gov.br/" target="_blank" rel="noopener noreferrer" class="btn btn-neutral ca-button" data-tooltip="C.A. significa 'Certificado de Aprovação'. É uma garantia do Ministério do Trabalho de que o equipamento de proteção foi testado e aprovado.">
+                        <span>Consultar C.A.</span>
+                        <svg class="icon-info" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    </a>
+                    <button id="modal-add-to-cart-btn" class="btn btn-primary">
+                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" style="width:1.25rem; height:1.25rem; margin-right: 0.5rem;"><path d="M1 1.75A.75.75 0 011.75 1h1.628a1.75 1.75 0 011.734 1.51L5.18 3a.75.75 0 010 .5h10.64a.75.75 0 010-.5L15.82 3a1.75 1.75 0 011.734-1.51h1.628a.75.75 0 01.75.75v1.25a.75.75 0 01-.75.75h-1.628a.25.25 0 00-.248.216l-2.028 7.284A3.25 3.25 0 0113.25 15H6.75a3.25 3.25 0 01-3.23-2.734L1.492 4.5H1.75a.75.75 0 01-.75-.75V1.75zM6.75 16.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM13.25 16.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z" /></svg>
+                        <span>Adicionar ao Orçamento</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ============================================= -->
+    <!--            TOAST NOTIFICATION                 -->
+    <!-- ============================================= -->
+    <div id="toast" class="toast-notification" role="alert" aria-live="assertive">
+        <svg class="toast-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <p id="toast-message" class="toast-message">Produto adicionado ao orçamento!</p>
+    </div>
+
+
+    <!-- Script principal do aplicativo -->
     <script type="module">
         document.addEventListener('DOMContentLoaded', () => {
 
             // =============================================
-            //              PRODUCT DATABASE
+            //              STATE & DATA
             // =============================================
-            const PRODUCT_DATABASE = [
-                // CAPACETES
-                { id: 1, name: "Capacete 3M H-700", category: "capacetes", image: "https://via.placeholder.com/400x400.png/FFFFFF/00529B?text=Capacete+1", description: "Suspensão com ajuste prático e simples. Tira jugular com ou sem elástico. Indicado para construção civil e indústria.", features: ["protecao-impacto", "ajuste-facil"], longDescription: "O Capacete 3M H-700 é projetado para conforto e proteção. Sua suspensão de 4 pontos com catraca permite um ajuste rápido e seguro. Casco em polietileno de alta densidade.", variants: [{ colorName: 'Branco', colorHex: '#FFFFFF' }, { colorName: 'Azul', colorHex: '#00529B' }, { colorName: 'Amarelo', colorHex: '#FFD700' }] },
-                { id: 2, name: "Capacete de Segurança com Aba Frontal", category: "capacetes", image: "https://via.placeholder.com/400x400.png/FFFFFF/00529B?text=Capacete+2", description: "Ideal para trabalhos com energia elétrica, classe B. Alta resistência e durabilidade.", features: ["protecao-impacto", "nr-10"], longDescription: "Este capacete oferece proteção dielétrica para tensões de até 30.000 V. Possui carneira de 6 pontos para maior conforto e distribuição de impacto.", variants: [{ colorName: 'Laranja', colorHex: '#FFA500' }, { colorName: 'Vermelho', colorHex: '#DC143C' }] },
-                // LUVAS
-                { id: 10, name: "Luva de Malha Pigmentada", category: "luvas", image: "https://via.placeholder.com/400x400.png/EEEEEE/1f2937?text=Luva+1", description: "Ótima aderência para manuseio de ferramentas e peças secas. Confortável e flexível.", features: ["aderencia"], longDescription: "Confeccionada em malha de algodão com pigmentos de PVC na palma, esta luva oferece excelente tato e aderência, sendo ideal para logística e montagem.", variants: [{ colorName: 'Branca/Preta', colorHex: '#000000' }] },
-                { id: 11, name: "Luva Nitrílica Descartável Preta", category: "luvas", image: "https://via.placeholder.com/400x400.png/EEEEEE/1f2937?text=Luva+2", description: "Proteção química para manuseio de produtos de limpeza, tintas e solventes. Livre de látex.", features: ["protecao-quimica", "descartavel"], longDescription: "Luva descartável de alta sensibilidade, ideal para indústria alimentícia, química e laboratórios. Ambidestra e resistente a rasgos.", variants: [{ colorName: 'Preta', colorHex: '#000000' }] },
-                { id: 12, name: "Luva de Raspa para Soldador", category: "luvas", image: "https://via.placeholder.com/400x400.png/EEEEEE/1f2937?text=Luva+3", description: "Proteção térmica contra respingos de solda e altas temperaturas. Cano longo para proteção do antebraço.", features: ["alta-temperatura", "soldador"], longDescription: "Feita em raspa de couro, esta luva é essencial para operações de soldagem e trabalhos com calor, oferecendo segurança e durabilidade.", variants: [{ colorName: 'Cinza', colorHex: '#808080' }] },
-                { id: 13, name: "Luva Antichamas Tricotada", category: "luvas", image: "https://via.placeholder.com/400x400.png/EEEEEE/1f2937?text=Luva+4", description: "Ideal para indústria petroquímica e elétrica. Proteção contra fogo repentino e arco elétrico.", features: ["antichamas", "nr-10"], longDescription: "Tricotada com fios de aramida, oferece proteção térmica e contra chamas sem sacrificar o conforto e a destreza.", variants: [{ colorName: 'Amarela', colorHex: '#FFD700' }] },
-                // SAPATOS
-                { id: 20, name: "Bota de Segurança Couro Nobuck", category: "sapatos", image: "https://via.placeholder.com/400x400.png/D2B48C/FFFFFF?text=Sapato+1", description: "Biqueira de composite, mais leve que aço. Solado antiperfuro e antiderrapante.", features: ["biqueira-composite", "antiperfurante"], longDescription: "Calçado de segurança com design moderno, ideal para supervisores e técnicos. Leve, confortável e com palmilha antibacteriana.", variants: [{ colorName: 'Marrom', colorHex: '#8B4513' }] },
-                { id: 21, name: "Sapato Antiestático com Elástico", category: "sapatos", image: "https://via.placeholder.com/400x400.png/D2B48C/FFFFFF?text=Sapato+2", description: "Ideal para indústria eletrônica e áreas limpas. Dissipa eletricidade estática.", features: ["antiestatico"], longDescription: "Sapato de segurança que protege tanto o usuário quanto os componentes eletrônicos sensíveis. Confortável para longas jornadas de trabalho.", variants: [{ colorName: 'Branco', colorHex: '#FFFFFF' }, { colorName: 'Preto', colorHex: '#000000' }] },
-                { id: 22, name: "Bota de PVC Cano Longo", category: "sapatos", image: "https://via.placeholder.com/400x400.png/D2B48C/FFFFFF?text=Sapato+3", description: "100% impermeável, ideal para frigoríficos, saneamento e construção civil. Solado de alta aderência.", features: ["impermeavel"], longDescription: "Bota de PVC robusta e durável, fácil de limpar e com alta resistência a produtos químicos e gorduras.", variants: [{ colorName: 'Branca', colorHex: '#FFFFFF' }, { colorName: 'Preta', colorHex: '#000000' }] },
-                // VESTIMENTAS (BLUSAS E CALÇAS)
-                { id: 30, name: "Camisa Antichamas NR-10", category: "blusas", image: "https://via.placeholder.com/400x400.png/ADD8E6/1f2937?text=Blusa+1", description: "Camisa de segurança para eletricistas. Proteção contra arco elétrico e fogo repentino.", features: ["antichamas", "nr-10"], longDescription: "Confeccionada com tecido retardante a chamas, esta camisa oferece segurança certificada para profissionais que trabalham com eletricidade.", variants: [{ colorName: 'Azul', colorHex: '#0000FF' }] },
-                { id: 31, name: "Calça de Brim com Refletivo", category: "calcas", image: "https://via.placeholder.com/400x400.png/ADD8E6/1f2937?text=Calca+1", description: "Calça profissional em brim pesado com faixas refletivas para alta visibilidade.", features: ["alta-visibilidade"], longDescription: "Ideal para trabalhos noturnos ou em áreas de baixa luminosidade, como rodovias e pátios de manobra.", variants: [{ colorName: 'Azul Marinho', colorHex: '#000080' }, { colorName: 'Cinza', colorHex: '#808080' }] },
-                // OCULARES
-                { id: 40, name: "Óculos de Proteção Ampla Visão", category: "oculos", image: "https://via.placeholder.com/400x400.png/C0C0C0/FFFFFF?text=Oculos+1", description: "Vedação completa ao redor dos olhos. Lente antirrisco e antiembaçante.", features: ["protecao-ocular"], longDescription: "Óculos de segurança tipo ampla-visão, ideal para proteção contra partículas volantes, poeira e respingos químicos.", variants: [{ colorName: 'Incolor', colorHex: '#FFFFFF' }] },
-                // RESPIRATÓRIA
-                { id: 50, name: "Respirador PFF2 com Válvula", category: "respiratoria", image: "https://via.placeholder.com/400x400.png/C0C0C0/FFFFFF?text=Mascara+1", description: "Proteção contra poeiras, névoas e fumos. Válvula de exalação para maior conforto.", features: ["protecao-respiratoria"], longDescription: "Máscara semifacial descartável, classe PFF2(S), com clipe nasal ajustável para uma vedação segura e confortável.", variants: [{ colorName: 'Branco', colorHex: '#FFFFFF' }] },
-                // AUDITIVA
-                { id: 60, name: "Abafador de Ruído Tipo Concha", category: "auditiva", image: "https://via.placeholder.com/400x400.png/C0C0C0/FFFFFF?text=Abafador", description: "Atenuação de 22dB. Haste ajustável sobre a cabeça para maior conforto.", features: ["protecao-auditiva"], longDescription: "Protetor auditivo tipo concha, leve e confortável, ideal para ambientes com alto nível de ruído como indústrias e aeroportos.", variants: [{ colorName: 'Preto/Amarelo', colorHex: '#FFD700' }] }
+            
+            let cart = [];
+            const ALL_PRODUCTS = [
+                // Calças
+                { id: 'CAL01', name: 'Calça de Segurança ProFlex', image: 'https://images.unsplash.com/photo-1628149255868-3a9be2b01777?q=80&w=1974&auto=format&fit=crop', category: 'Calças', tags: ['novo', 'mais-vendido'], description: 'Calça flexível com múltiplos bolsos para ferramentas, ideal para construção civil e indústria.', features: ['Tecido Ripstop resistente', 'Reforço nos joelhos', 'Cintura ajustável'] },
+                { id: 'CAL02', name: 'Calça Antichamas FireGuard', image: 'https://images.unsplash.com/photo-1594938382210-995285741e45?q=80&w=1974&auto=format&fit=crop', category: 'Calças', tags: ['antichamas', 'nr10'], description: 'Proteção essencial para trabalhos com risco de fogo repentino e arco elétrico.', features: ['Tecido 100% algodão ignífugo', 'Faixas refletivas', 'Atende à norma NR10'] },
+                { id: 'CAL03', name: 'Calça Térmica ColdWork', image: 'https://images.unsplash.com/photo-1576086781349-1c5c0a2c3a5e?q=80&w=1974&auto=format&fit=crop', category: 'Calças', tags: [], description: 'Desenvolvida para trabalhos em baixas temperaturas, como em câmaras frias.', features: ['Isolamento térmico de alta performance', 'Impermeável e respirável', 'Suspensórios ajustáveis'] },
+                
+                // Blusas
+                { id: 'BLU01', name: 'Camisa de Proteção UV', image: 'https://images.unsplash.com/photo-1621571550188-72b1517445a6?q=80&w=2070&auto=format&fit=crop', category: 'Blusas', tags: ['uv', 'novo'], description: 'Camisa de manga longa com proteção FPU 50+, ideal para trabalhos externos.', features: ['Tecido leve e de secagem rápida', 'Proteção contra raios UVA e UVB', 'Conforto térmico'] },
+                { id: 'BLU02', name: 'Jaqueta de Raspa para Soldador', image: 'https://images.unsplash.com/photo-1593419992312-421a97510d93?q=80&w=1974&auto=format&fit=crop', category: 'Blusas', tags: ['soldador'], description: 'Proteção robusta contra respingos de solda e calor radiante.', features: ['Feita em raspa de couro bovino', 'Costura reforçada com aramida', 'Fechamento em velcro'] },
+                { id: 'BLU03', name: 'Colete de Sinalização Hi-Vis', image: 'https://images.unsplash.com/photo-1552044498-88d3b769ed8f?q=80&w=1974&auto=format&fit=crop', category: 'Blusas', tags: ['mais-vendido'], description: 'Alta visibilidade para trabalhos em vias públicas, aeroportos e construção.', features: ['Tecido fluorescente', 'Faixas refletivas de alta intensidade', 'Fechamento frontal em zíper'], colors: [{name: 'Laranja', hex: '#f97316'}, {name: 'Amarelo Limão', hex: '#eab308'}] },
+
+                // Luvas
+                { id: 'LUV01', name: 'Luva de Malha Pigmentada', image: 'https://images.unsplash.com/photo-1588383323116-836d5a1b3a58?q=80&w=1974&auto=format&fit=crop', category: 'Luvas', tags: ['mais-vendido'], description: 'Luva para uso geral com boa aderência devido aos pigmentos de PVC na palma.', features: ['Tricotada em algodão', 'Palma antiderrapante', 'Punho elástico'] },
+                { id: 'LUV02', name: 'Luva Nitrílica Descartável', image: 'https://images.unsplash.com/photo-1634914445638-3f53835567a2?q=80&w=1974&auto=format&fit=crop', category: 'Luvas', tags: [], description: 'Resistente a produtos químicos e perfurações, ideal para laboratórios e indústria alimentícia.', features: ['Hipoalergênica (sem látex)', 'Microtexturizada nas pontas dos dedos', 'Disponível em várias espessuras'] },
+                { id: 'LUV03', name: 'Luva de Vaqueta (Petroleira)', image: 'https://images.unsplash.com/photo-1628889098336-b4e6b7617b43?q=80&w=1964&auto=format&fit=crop', category: 'Luvas', tags: ['novo'], description: 'Luva robusta para trabalhos pesados, como carga/descarga e manuseio de materiais abrasivos.', features: ['Couro de vaqueta resistente', 'Reforço interno na palma', 'Elástico no dorso para ajuste'] },
+                
+                // Calçados
+                { id: 'SAP01', name: 'Bota de Segurança com Biqueira de Aço', image: 'https://images.unsplash.com/photo-1634551351185-1d6a6d074558?q=80&w=1974&auto=format=fit', category: 'Calçados', tags: ['mais-vendido'], description: 'Proteção máxima contra queda de objetos e perfurações. Solado antiderrapante.', features: ['Biqueira de aço NBR ISO 20345', 'Couro nobuck hidrofugado', 'Palmilha antiperfuro'] },
+                { id: 'SAP02', name: 'Sapato de Segurança com Biqueira de Composite', image: 'https://images.unsplash.com/photo-1608252220793-6a23a3e911a3?q=80&w=1974&auto=format&fit=crop', category: 'Calçados', tags: ['nr10', 'novo'], description: 'Leve e sem componentes metálicos, ideal para eletricistas e áreas com detector de metais.', features: ['Biqueira de composite (fibra de vidro)', '100% livre de metais', 'Solado isolante elétrico'] },
+                { id: 'SAP03', name: 'Bota de PVC para Construção', image: 'https://images.unsplash.com/photo-1620796324975-eb233c0a2a5d?q=80&w=1974&auto=format=fit=crop', category: 'Calçados', tags: [], description: 'Impermeável e resistente, perfeita para trabalhos em locais úmidos e com concreto.', features: ['Material PVC injetado', 'Cano longo para maior proteção', 'Solado com alta tração'] },
+
+                // Capacetes
+                { id: 'CAP01', name: 'Capacete de Segurança com Aba Frontal', image: 'https://images.unsplash.com/photo-1581889856532-6273c8703433?q=80&w=1974&auto=format=fit=crop', category: 'Capacetes', tags: ['mais-vendido'], description: 'Capacete classe B para uso geral na indústria e construção, com suspensão ajustável.', features: ['Injetado em polietileno de alta densidade', 'Suspensão com 6 pontos de fixação', 'Slot para acoplamento de protetor facial e auditivo'], colors: [{name: 'Branco', hex: '#ffffff'}, {name: 'Azul', hex: '#00529B'}, {name: 'Amarelo', hex: '#facc15'}, {name: 'Vermelho', hex: '#dc2626'}] },
+                { id: 'CAP02', name: 'Capacete para Trabalhos em Altura', image: 'https://images.unsplash.com/photo-1610476484379-37319f6a0d3d?q=80&w=1974&auto=format=fit=crop', category: 'Capacetes', tags: ['novo'], description: 'Design sem aba para melhor visibilidade e com jugular de 4 pontos para maior segurança.', features: ['Casco em ABS de alta resistência', 'Jugular com engate rápido', 'Ventilação para maior conforto'] },
+                { id: 'CAP03', name: 'Capacete com Protetor Facial Acoplado', image: 'https://images.unsplash.com/photo-1614728263944-12a1c028a1c7?q=80&w=1974&auto=format=fit=crop', category: 'Capacetes', tags: ['uv'], description: 'Solução 2 em 1 para proteção da cabeça e do rosto contra partículas e raios UV.', features: ['Lente de policarbonato com tratamento antirrisco', 'Protetor facial retrátil', 'Atende às normas ANSI Z87+'] }
             ];
 
-            const CATEGORIES = {
-                'todos': 'Todos os Produtos',
-                'capacetes': 'Capacetes de Segurança',
-                'luvas': 'Luvas de Proteção',
-                'sapatos': 'Calçados de Segurança',
-                'blusas': 'Vestimentas',
-                'calcas': 'Calças de Segurança',
-                'oculos': 'Proteção Ocular',
-                'respiratoria': 'Proteção Respiratória',
-                'auditiva': 'Proteção Auditiva',
-            };
+            // =============================================
+            //                 DOM SELECTORS
+            // =============================================
 
-            let cart = [];
-            let activeFilter = null;
-            let activeCategory = 'todos';
-            
-            // =============================================
-            //                 DOM ELEMENTS
-            // =============================================
             const getEl = (selector) => document.querySelector(selector);
-            
-            // Elements will be selected after being injected by templates
-            let menuButton, cartButton, cartDrawer, cartDrawerOverlay, searchToggleButton, headerSearchInput, searchOverlay, searchInput, searchResultsList, searchNoResults, toast, cartBadge;
+            const getAllEl = (selector) => document.querySelectorAll(selector);
 
-            const sidebarLinks = document.querySelectorAll('.category-sidebar-list a');
-            const filterButtons = document.querySelectorAll('.filter-btn');
-            const clearFilterContainer = getEl('#clear-filter-container');
-            const clearFilterBtn = getEl('#clear-filters-btn');
-            const noProductsMessage = getEl('#no-products-message');
-            const productSectionsWrapper = getEl('#product-sections-wrapper');
+            // Header
+            const menuButton = getEl('#menu-button');
+            const mobileMenu = getEl('#mobile-menu');
+            const menuOpenIcon = getEl('#menu-open-icon');
+            const menuCloseIcon = getEl('#menu-close-icon');
+
+            // Cart (Budget)
+            const cartButton = getEl('#cart-button');
+            const cartDrawer = getEl('#cart-drawer');
+            const cartDrawerOverlay = getEl('#cart-drawer-overlay');
+            const cartCloseButton = getEl('#cart-close-button');
+            const cartBadge = getEl('#cart-badge');
+            const cartBody = getEl('#cart-body');
+            const cartFooter = getEl('#cart-footer');
+            const cartCheckoutButton = getEl('#cart-checkout-button');
+            const guestNameInput = getEl('#guest-name');
+            const guestEmailInput = getEl('#guest-email');
+            const guestPhoneInput = getEl('#guest-phone');
+            const nameError = getEl('#name-error');
+            const emailError = getEl('#email-error');
+            const phoneError = getEl('#phone-error');
+
+            // Search
+            const searchToggleButton = getEl('#search-toggle-button');
+            const headerSearchInput = getEl('#header-search-input');
+            const searchOverlay = getEl('#search-overlay');
+            const searchCloseButton = getEl('#search-close-button');
+            const searchInput = getEl('#search-input');
+            const searchResultsList = getEl('#search-results-list');
+            const searchNoResults = getEl('#search-no-results');
+            
+            // Product Modal
+            const productModal = getEl('#product-modal');
             const productModalOverlay = getEl('#product-modal-overlay');
+            const modalCloseButton = getEl('#modal-close-button');
+            const modalMainImage = getEl('#modal-main-image');
+            const modalTitle = getEl('#modal-title');
+            const modalProductId = getEl('#modal-product-id');
+            const modalDescription = getEl('#modal-description');
+            const modalFeaturesList = getEl('#modal-features-list');
+            const modalColorSwatchesContainer = getEl('#modal-color-swatches-container');
+            const modalColorSwatches = getEl('#modal-color-swatches');
+            const modalAddToCartBtn = getEl('#modal-add-to-cart-btn');
+
+            // Toast
+            const toast = getEl('#toast');
+            const toastMessage = getEl('#toast-message');
 
             // =============================================
-            //          DYNAMIC CONTENT INJECTION
-            // =============================================
-            
-            const injectTemplate = (templateId, targetSelector) => {
-                const template = document.getElementById(templateId);
-                const target = document.querySelector(targetSelector);
-                if (template && target) {
-                    target.innerHTML = template.innerHTML;
-                }
-            };
-            
-            const injectReusableHTML = () => {
-                // Load header, footer, cart, search modal from index.html's templates (or define them here)
-                injectTemplate('header-template', 'header');
-                // Could do the same for footer, cart, etc. to keep code DRY if they were in templates
-                // For simplicity here, they are assumed to be loaded or are static
-                getEl('header').innerHTML = getEl('#header-template').innerHTML;
-                
-                // Now that header is injected, we can select its elements
-                menuButton = getEl('#menu-button');
-                cartButton = getEl('#cart-button');
-                searchToggleButton = getEl('#search-toggle-button');
-                headerSearchInput = getEl('#header-search-input');
-                cartBadge = getEl('#cart-badge');
-
-                // The other elements like drawer/search overlays are static in the body
-                cartDrawer = getEl('#cart-drawer');
-                cartDrawerOverlay = getEl('#cart-drawer-overlay');
-                searchOverlay = getEl('#search-overlay');
-                searchInput = getEl('#search-input');
-                searchResultsList = getEl('#search-results-list');
-                searchNoResults = getEl('#search-no-results');
-                toast = getEl('#toast');
-            };
-
-            // =============================================
-            //             RENDERING FUNCTIONS
+            //                 HELPER FUNCTIONS
             // =============================================
             
-            const createProductCardHTML = (product) => `
-                <div class="product-card" data-product-id="${product.id}">
-                    <div class="product-card-image-wrapper">
-                        <img src="${product.image}" alt="${product.name}" class="product-card-image">
-                    </div>
-                    <div class="product-card-content">
-                        <h3>${product.name}</h3>
-                        <p>${product.description}</p>
-                        <div class="product-card-actions">
-                            <button class="btn btn-secondary view-details-btn" data-product-id="${product.id}">Ver Detalhes</button>
-                            <button class="btn btn-primary add-to-cart-btn" data-product-id="${product.id}">Adicionar ao Orçamento</button>
-                        </div>
-                    </div>
-                </div>`;
-
-            const renderProducts = (productsToRender) => {
-                document.querySelectorAll('.products-grid').forEach(grid => grid.innerHTML = '');
-                
-                if (productsToRender.length === 0) {
-                    noProductsMessage.style.display = 'block';
-                } else {
-                    noProductsMessage.style.display = 'none';
-                    productsToRender.forEach(product => {
-                        const grid = getEl(`#${product.category} .products-grid`);
-                        if (grid) {
-                            grid.insertAdjacentHTML('beforeend', createProductCardHTML(product));
-                        }
-                    });
-                }
-                
-                updateCategoryVisibility();
-                attachCardEventListeners();
-            };
-            
-            const createCategorySections = () => {
-                const categories = [...new Set(PRODUCT_DATABASE.map(p => p.category))];
-                categories.forEach(catId => {
-                    if(CATEGORIES[catId]) {
-                        const sectionHTML = `
-                        <section id="${catId}" class="product-category-section">
-                            <h2 class="section-title">${CATEGORIES[catId]}</h2>
-                            <div class="products-grid"></div>
-                        </section>
-                        `;
-                        productSectionsWrapper.insertAdjacentHTML('beforeend', sectionHTML);
-                    }
-                });
-            };
-
-            // =============================================
-            //             FILTER & VIEW LOGIC
-            // =============================================
-            
-            const applyFiltersAndView = () => {
-                let productsToShow = PRODUCT_DATABASE;
-
-                // 1. Filter by category
-                if (activeCategory !== 'todos') {
-                    productsToShow = productsToShow.filter(p => p.category === activeCategory);
-                }
-
-                // 2. Filter by feature
-                if (activeFilter) {
-                    productsToShow = productsToShow.filter(p => p.features.includes(activeFilter));
-                }
-
-                renderProducts(productsToShow);
-                updateSidebar();
-                updateFilterButtons();
-            };
-
-            const updateCategoryVisibility = () => {
-                document.querySelectorAll('.product-category-section').forEach(section => {
-                    const grid = section.querySelector('.products-grid');
-                    if (grid.children.length === 0) {
-                        section.classList.add('hidden');
-                    } else {
-                        section.classList.remove('hidden');
-                    }
-                });
-            };
-            
-            const updateSidebar = () => {
-                sidebarLinks.forEach(link => {
-                    const category = link.dataset.category;
-                    const count = PRODUCT_DATABASE.filter(p => activeFilter ? p.features.includes(activeFilter) : true)
-                                                 .filter(p => category === 'todos' || p.category === category)
-                                                 .length;
-                    
-                    link.querySelector('.item-count').textContent = count;
-                    link.classList.toggle('active', category === activeCategory);
-                });
-            };
-
-            const updateFilterButtons = () => {
-                filterButtons.forEach(btn => {
-                    btn.classList.toggle('active', btn.dataset.filter === activeFilter);
-                });
-                clearFilterContainer.style.display = activeFilter ? 'block' : 'none';
-            };
-            
-            // =============================================
-            //              EVENT LISTENERS
-            // =============================================
-            
-            const attachCardEventListeners = () => {
-                document.querySelectorAll('.view-details-btn').forEach(btn => {
-                    btn.addEventListener('click', () => openProductModal(btn.dataset.productId));
-                });
-                document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
-                    btn.addEventListener('click', handleAddToCart);
-                });
-            };
-            
-            const setupEventListeners = () => {
-                sidebarLinks.forEach(link => {
-                    link.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        activeCategory = link.dataset.category;
-                        applyFiltersAndView();
-                        
-                        // Scroll to the top of the content area for better UX on mobile
-                        if(window.innerWidth < 1024) {
-                            getEl('.products-main-content').scrollIntoView({ behavior: 'smooth' });
-                        }
-                    });
-                });
-
-                filterButtons.forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const filter = btn.dataset.filter;
-                        activeFilter = activeFilter === filter ? null : filter;
-                        applyFiltersAndView();
-                    });
-                });
-
-                clearFilterBtn.addEventListener('click', () => {
-                    activeFilter = null;
-                    applyFiltersAndView();
-                });
-            };
-
-            // =============================================
-            //              MODAL LOGIC
-            // =============================================
-
-            let currentModalProduct;
-            
-            const openProductModal = (productId) => {
-                currentModalProduct = PRODUCT_DATABASE.find(p => p.id == productId);
-                if (!currentModalProduct) return;
-                
-                renderModalContent();
-                productModalOverlay.classList.add('active');
-                document.body.classList.add('modal-open');
-            };
-
-            const closeModal = () => {
-                productModalOverlay.classList.remove('active');
-                document.body.classList.remove('modal-open');
-            };
-
-            const renderModalContent = (variantIndex = 0) => {
-                const product = currentModalProduct;
-                const selectedVariant = product.variants[variantIndex];
-                
-                const modalHTML = `
-                    <div class="modal-header">
-                        <h3 id="modal-title">${product.name}</h3>
-                        <button class="modal-close-button" aria-label="Fechar">
-                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="modal-content-grid">
-                            <div class="modal-image-gallery">
-                                <img id="modal-product-image" src="${product.image}" alt="${product.name}">
-                                ${product.variants.length > 1 ? `
-                                <div class="modal-color-swatches">
-                                    ${product.variants.map((v, i) => `
-                                    <div class="modal-color-swatch ${i === variantIndex ? 'active' : ''}" data-variant-index="${i}" style="background-color: ${v.colorHex};" title="${v.colorName}">
-                                        <div class="modal-color-swatch-inner" style="background-color: ${v.colorHex};"></div>
-                                    </div>
-                                    `).join('')}
-                                </div>
-                                ` : ''}
-                            </div>
-                            <div class="modal-product-details">
-                                <p>${product.longDescription}</p>
-                                <ul class="modal-product-features">
-                                    ${product.features.map(f => `<li><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> <span>${f.replace('-', ' ')}</span></li>`).join('')}
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://caepi.mte.gov.br/" target="_blank" rel="noopener noreferrer" class="btn btn-neutral ca-button" data-tooltip="C.A. significa 'Certificado de Aprovação'. É uma garantia do Ministério do Trabalho de que o equipamento de proteção foi testado e aprovado.">
-                            <span>Consultar C.A.</span>
-                        </a>
-                        <button class="btn btn-primary add-to-cart-btn" data-product-id="${product.id}">Adicionar ao Orçamento</button>
-                    </div>
-                `;
-                getEl('#product-modal').innerHTML = modalHTML;
-                attachModalEventListeners();
-            }
-
-            const attachModalEventListeners = () => {
-                getEl('#product-modal .modal-close-button').addEventListener('click', closeModal);
-                getEl('#product-modal .add-to-cart-btn').addEventListener('click', handleAddToCart);
-                document.querySelectorAll('#product-modal .modal-color-swatch').forEach(swatch => {
-                    swatch.addEventListener('click', () => {
-                        renderModalContent(parseInt(swatch.dataset.variantIndex));
-                    });
-                });
-            }
-            
-            // =============================================
-            //         SHARED LOGIC (from index.html)
-            // =============================================
-            // Header, Cart, Search, Toast, etc.
-            // This logic is mostly self-contained and can be copied from index.html's script,
-            // but adapted to use the PRODUCT_DATABASE for search.
-
-            // ... [Start of copied/adapted logic] ...
-
             const showToast = (message) => {
-                toast.innerHTML = `
-                    <svg class="toast-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <p class="toast-message">${message}</p>
-                `;
+                toastMessage.textContent = message;
                 toast.classList.add('show');
-                setTimeout(() => toast.classList.remove('show'), 3000);
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
             };
 
             const toggleDrawer = (drawer, overlay) => {
@@ -1315,39 +1687,451 @@
                 drawer.classList.toggle('active', !isActive);
                 overlay.classList.toggle('active', !isActive);
                 document.body.style.overflow = isActive ? '' : 'hidden';
-                if (!isActive && drawer.id === 'search-overlay') {
-                    setTimeout(() => searchInput.focus(), 100);
+            };
+
+            // =============================================
+            //             HEADER & NAVIGATION
+            // =============================================
+            
+            const setupHeader = () => {
+                menuButton.addEventListener('click', () => {
+                    const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+                    menuButton.setAttribute('aria-expanded', !isExpanded);
+                    mobileMenu.classList.toggle('active');
+                    menuOpenIcon.style.display = isExpanded ? 'block' : 'none';
+                    menuCloseIcon.style.display = isExpanded ? 'none' : 'block';
+                });
+
+                cartButton.addEventListener('click', () => toggleDrawer(cartDrawer, cartDrawerOverlay));
+                cartCloseButton.addEventListener('click', () => toggleDrawer(cartDrawer, cartDrawerOverlay));
+                cartDrawerOverlay.addEventListener('click', () => toggleDrawer(cartDrawer, cartDrawerOverlay));
+                
+                const openSearch = () => {
+                    if (!searchOverlay.classList.contains('active')) {
+                        searchOverlay.classList.add('active');
+                        document.body.classList.add('modal-open');
+                        setTimeout(() => searchInput.focus(), 100);
+                    }
+                };
+                
+                const closeSearch = () => {
+                    searchOverlay.classList.remove('active');
+                    document.body.classList.remove('modal-open');
+                };
+
+                searchToggleButton.addEventListener('click', openSearch);
+                headerSearchInput.addEventListener('focus', openSearch);
+                searchCloseButton.addEventListener('click', closeSearch);
+                searchOverlay.addEventListener('click', (e) => {
+                    if (e.target === searchOverlay) {
+                        closeSearch();
+                    }
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        if (cartDrawer.classList.contains('active')) toggleDrawer(cartDrawer, cartDrawerOverlay);
+                        if (searchOverlay.classList.contains('active')) closeSearch();
+                    }
+                });
+            };
+
+            // =============================================
+            //               CART (BUDGET) LOGIC
+            // =============================================
+
+            const saveCartToLocalStorage = () => {
+                localStorage.setItem('teknoluvas_cart', JSON.stringify(cart));
+            };
+
+            const loadCartFromLocalStorage = () => {
+                const savedCart = localStorage.getItem('teknoluvas_cart');
+                if (savedCart) {
+                    cart = JSON.parse(savedCart);
+                    updateCartDisplay();
                 }
             };
             
-            const setupHeaderAndOverlays = () => {
-                // ... The same logic as index.html
-                // This part ensures header menu, cart button, and search toggle work.
+            const updateCartDisplay = () => {
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartBadge.textContent = totalItems;
+                cartBadge.classList.toggle('visible', totalItems > 0);
+                
+                if (cart.length === 0) {
+                    cartBody.innerHTML = `<div class="cart-empty-message">Seu orçamento está vazio.</div>`;
+                    cartFooter.style.display = 'none';
+                } else {
+                    cartBody.innerHTML = `
+                        <ul class="cart-items">
+                            ${cart.map(item => `
+                                <li class="cart-item" data-product-id="${item.id}">
+                                    <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                                    <div class="cart-item-details">
+                                        <h4>${item.name}</h4>
+                                        <div class="cart-item-quantity">
+                                            <button class="quantity-btn decrease-qty" aria-label="Diminuir quantidade">-</button>
+                                            <span class="quantity-value">${item.quantity}</span>
+                                            <button class="quantity-btn increase-qty" aria-label="Aumentar quantidade">+</button>
+                                        </div>
+                                    </div>
+                                    <button class="btn-neutral remove-item" style="padding: 0.5rem; border-radius: 50%; width: 2rem; height: 2rem; border: none; cursor: pointer;" aria-label="Remover item">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                                    </button>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    `;
+                    cartFooter.style.display = 'block';
+                }
+            };
+            
+            const flyToCartAnimation = (startElement) => {
+                const imgRect = startElement.getBoundingClientRect();
+                const cartRect = cartButton.getBoundingClientRect();
+                
+                const clone = document.createElement('div');
+                clone.style.backgroundImage = `url(${startElement.src})`;
+                clone.style.backgroundSize = 'cover';
+                clone.classList.add('fly-to-cart-clone');
+                
+                Object.assign(clone.style, {
+                    top: `${imgRect.top}px`,
+                    left: `${imgRect.left}px`,
+                    width: `${imgRect.width}px`,
+                    height: `${imgRect.height}px`,
+                });
+
+                document.body.appendChild(clone);
+
+                requestAnimationFrame(() => {
+                    Object.assign(clone.style, {
+                        top: `${cartRect.top + 10}px`,
+                        left: `${cartRect.left + 10}px`,
+                        width: '30px',
+                        height: '30px',
+                        opacity: '0',
+                        transform: 'rotate(360deg)',
+                    });
+                });
+
+                clone.addEventListener('transitionend', () => {
+                    clone.remove();
+                });
             };
 
-            const loadCartFromLocalStorage = () => { /* ... same as index.html ... */ };
-            const saveCartToLocalStorage = () => { /* ... same as index.html ... */ };
-            const updateCartDisplay = () => { /* ... same as index.html ... */ };
-            const handleAddToCart = (e) => {
-                const button = e.currentTarget;
-                const productId = button.dataset.productId;
-                const product = PRODUCT_DATABASE.find(p => p.id == productId);
+            const handleAddToCart = (productId) => {
+                const product = ALL_PRODUCTS.find(p => p.id === productId);
                 if (!product) return;
 
                 const existingItem = cart.find(item => item.id === productId);
                 if (existingItem) {
                     existingItem.quantity++;
                 } else {
-                    cart.push({ id: productId, name: product.name, image: product.image, quantity: 1 });
+                    cart.push({ id: product.id, name: product.name, image: product.image, quantity: 1 });
                 }
+                
                 saveCartToLocalStorage();
                 updateCartDisplay();
-                showToast('Produto adicionado ao orçamento!');
-                if (productModalOverlay.classList.contains('active')) {
-                    closeModal();
+                showToast(`${product.name} adicionado!`);
+            };
+
+            const handleCartActions = (e) => {
+                const target = e.target;
+                const cartItemEl = target.closest('.cart-item');
+                if (!cartItemEl) return;
+                
+                const productId = cartItemEl.dataset.productId;
+                const itemIndex = cart.findIndex(item => item.id === productId);
+                if (itemIndex === -1) return;
+
+                if (target.matches('.increase-qty')) {
+                    cart[itemIndex].quantity++;
+                } else if (target.matches('.decrease-qty')) {
+                    if (cart[itemIndex].quantity > 1) {
+                        cart[itemIndex].quantity--;
+                    } else {
+                        cart.splice(itemIndex, 1);
+                    }
+                } else if (target.closest('.remove-item')) {
+                    cart.splice(itemIndex, 1);
+                }
+
+                saveCartToLocalStorage();
+                updateCartDisplay();
+            };
+            
+            const validateEmail = (email) => /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/.test(String(email).toLowerCase());
+
+            const validateForm = () => {
+                let isValid = true;
+                [nameError, emailError, phoneError].forEach(el => el.textContent = '');
+                [guestNameInput, guestEmailInput, guestPhoneInput].forEach(el => el.classList.remove('invalid'));
+                
+                if (guestNameInput.value.trim().length < 3) {
+                    nameError.textContent = 'Por favor, insira um nome válido.';
+                    guestNameInput.classList.add('invalid');
+                    isValid = false;
+                }
+                
+                if (!validateEmail(guestEmailInput.value)) {
+                    emailError.textContent = 'Por favor, insira um e-mail válido.';
+                    guestEmailInput.classList.add('invalid');
+                    isValid = false;
+                }
+                
+                const phoneValue = guestPhoneInput.value.replace(/\D/g, '');
+                if (phoneValue.length < 10 || phoneValue.length > 11) {
+                    phoneError.textContent = 'Use um telefone válido com DDD (10 ou 11 dígitos).';
+                    guestPhoneInput.classList.add('invalid');
+                    isValid = false;
+                }
+                
+                return isValid;
+            };
+            
+            const handleCheckout = (e) => {
+                e.preventDefault();
+                if (!validateForm()) return;
+
+                const name = guestNameInput.value.trim();
+                const email = guestEmailInput.value.trim();
+                const phone = guestPhoneInput.value.trim();
+                const observations = getEl('#observations').value.trim();
+                const phoneNumber = '5514997201523';
+
+                let message = `Olá, TEKNOLUVAS! Gostaria de solicitar um orçamento.\n\n`;
+                message += `*Nome:* ${name}\n`;
+                message += `*E-mail:* ${email}\n`;
+                message += `*Telefone:* ${phone}\n\n`;
+                message += `*PRODUTOS:*\n`;
+
+                cart.forEach(item => {
+                    message += ` • ${item.quantity}x ${item.name} (ID: ${item.id.toUpperCase()})\n`;
+                });
+
+                if (observations) {
+                    message += `\n*Observações:*\n${observations}\n`;
+                }
+
+                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+                
+                showToast('Orçamento pronto para envio no WhatsApp!');
+
+                setTimeout(() => {
+                    cart = [];
+                    saveCartToLocalStorage();
+                    updateCartDisplay();
+                    guestNameInput.value = '';
+                    guestEmailInput.value = '';
+                    guestPhoneInput.value = '';
+                    getEl('#observations').value = '';
+                    if (cartDrawer.classList.contains('active')) {
+                        toggleDrawer(cartDrawer, cartDrawerOverlay);
+                    }
+                }, 2000);
+            };
+            
+            const setupCart = () => {
+                cartBody.addEventListener('click', handleCartActions);
+                cartCheckoutButton.addEventListener('click', handleCheckout);
+
+                if (guestPhoneInput) {
+                    guestPhoneInput.addEventListener('input', (e) => {
+                        let value = e.target.value.replace(/\D/g, '').substring(0, 11);
+                        let formattedValue = value;
+                        if (value.length > 10) {
+                            formattedValue = `(${value.substring(0, 2)}) ${value.substring(2, 7)}-${value.substring(7, 11)}`;
+                        } else if (value.length > 6) {
+                            formattedValue = `(${value.substring(0, 2)}) ${value.substring(2, 6)}-${value.substring(6, 10)}`;
+                        } else if (value.length > 2) {
+                            formattedValue = `(${value.substring(0, 2)}) ${value.substring(2)}`;
+                        } else if (value.length > 0) {
+                            formattedValue = `(${value.substring(0, 2)}`;
+                        }
+                        e.target.value = formattedValue;
+                    });
                 }
             };
-            const setupCart = () => { /* ... same as index.html, but attaches to the static cart drawer ... */ };
+            
+            // =============================================
+            //           PRODUCT RENDERING & FILTERING
+            // =============================================
+
+            const createProductCard = (product) => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.dataset.productId = product.id;
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('role', 'button');
+                card.setAttribute('aria-label', `Ver detalhes de ${product.name}`);
+
+                const tagsHTML = product.tags.map(tag => {
+                    const tagName = tag.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                    return `<span class="product-spec-tag tag-${tag}">${tagName}</span>`;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="product-card-image-wrapper">
+                        <div class="product-tags-wrapper">${tagsHTML}</div>
+                        <img src="${product.image}" alt="${product.name}" class="product-card-image" loading="lazy">
+                    </div>
+                    <div class="product-card-content">
+                        <h3>${product.name}</h3>
+                        <div class="product-card-actions">
+                            <button class="btn btn-primary add-to-cart-btn-card" data-product-id="${product.id}">Adicionar ao Orçamento</button>
+                        </div>
+                    </div>
+                `;
+                return card;
+            };
+            
+            const renderProducts = () => {
+                const categories = {};
+                ALL_PRODUCTS.forEach(p => {
+                    if (!categories[p.category]) categories[p.category] = [];
+                    categories[p.category].push(p);
+                });
+
+                for (const categoryName in categories) {
+                    const gridId = `${categoryName.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")}-grid`;
+                    const grid = getEl(`#${gridId}`);
+                    if (grid) {
+                        grid.innerHTML = '';
+                        categories[categoryName].forEach(product => {
+                            grid.appendChild(createProductCard(product));
+                        });
+                    }
+                }
+            };
+            
+            const setupProductInteractions = () => {
+                 document.body.addEventListener('click', (e) => {
+                    const addToCartBtn = e.target.closest('.add-to-cart-btn-card');
+                    if (addToCartBtn) {
+                        e.stopPropagation();
+                        const productId = addToCartBtn.dataset.productId;
+                        handleAddToCart(productId);
+                        const cardImage = addToCartBtn.closest('.product-card').querySelector('.product-card-image');
+                        flyToCartAnimation(cardImage);
+                        return;
+                    }
+
+                    const card = e.target.closest('.product-card');
+                    if (card) {
+                        openProductModal(card.dataset.productId);
+                    }
+                });
+                
+                document.body.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                         const card = e.target.closest('.product-card');
+                         if (card) {
+                            e.preventDefault();
+                            openProductModal(card.dataset.productId);
+                         }
+                    }
+                });
+            };
+            
+            const setupSidebarAndFilters = () => {
+                const categories = [...new Set(ALL_PRODUCTS.map(p => p.category))];
+                const categoryList = getEl('#category-list');
+                categoryList.innerHTML = categories.map(cat => `
+                    <li><a href="#${cat.toLowerCase()}" class="sidebar-category-link" data-category="${cat}">${cat} <span class="item-count">${ALL_PRODUCTS.filter(p => p.category === cat).length}</span></a></li>
+                `).join('');
+
+                const allTags = [...new Set(ALL_PRODUCTS.flatMap(p => p.tags))];
+                const filterGrid = getEl('#filter-grid');
+                filterGrid.innerHTML += allTags.map(tag => {
+                    const tagName = tag.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                    return `<button class="filter-btn" data-filter="${tag}">
+                                <div class="filter-icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12,17.27L18.18,21L17,14.64L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7,14.64L5.82,21L12,17.27Z" /></svg></div>
+                                <span class="filter-name">${tagName}</span>
+                           </button>`;
+                }).join('');
+
+                filterGrid.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.filter-btn');
+                    if (!btn) return;
+
+                    getAllEl('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    const filter = btn.dataset.filter;
+                    getAllEl('.product-card').forEach(card => {
+                        const product = ALL_PRODUCTS.find(p => p.id === card.dataset.productId);
+                        const isVisible = filter === 'all' || product.tags.includes(filter);
+                        card.classList.toggle('hidden', !isVisible);
+                    });
+                });
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const category = entry.target.dataset.category;
+                            getAllEl('.sidebar-category-link').forEach(link => {
+                                link.classList.toggle('active', link.dataset.category === category);
+                            });
+                        }
+                    });
+                }, { rootMargin: '-40% 0px -60% 0px', threshold: 0 });
+
+                getAllEl('.products-main-content > section').forEach(section => observer.observe(section));
+            };
+
+            // =============================================
+            //              PRODUCT MODAL LOGIC
+            // =============================================
+            
+            const openProductModal = (productId) => {
+                const product = ALL_PRODUCTS.find(p => p.id === productId);
+                if (!product) return;
+
+                modalMainImage.src = product.image;
+                modalMainImage.alt = product.name;
+                modalTitle.textContent = product.name;
+                modalProductId.textContent = `ID: ${product.id}`;
+                modalDescription.textContent = product.description;
+                modalFeaturesList.innerHTML = product.features.map(f => `<li>${f}</li>`).join('');
+                modalAddToCartBtn.dataset.productId = product.id;
+
+                if (product.colors && product.colors.length > 0) {
+                    modalColorSwatchesContainer.style.display = 'block';
+                    modalColorSwatches.innerHTML = product.colors.map((color, index) => `
+                        <button class="modal-color-swatch ${index === 0 ? 'active' : ''}" data-color="${color.name}" title="${color.name}">
+                            <div class="modal-color-swatch-inner" style="background-color: ${color.hex};"></div>
+                        </button>
+                    `).join('');
+                } else {
+                    modalColorSwatchesContainer.style.display = 'none';
+                }
+
+                productModal.classList.add('active');
+                productModalOverlay.classList.add('active');
+                document.body.classList.add('modal-open');
+            };
+
+            const closeProductModal = () => {
+                productModal.classList.remove('active');
+                productModalOverlay.classList.remove('active');
+                document.body.classList.remove('modal-open');
+            };
+            
+            const setupModal = () => {
+                modalCloseButton.addEventListener('click', closeProductModal);
+                productModalOverlay.addEventListener('click', closeProductModal);
+                modalAddToCartBtn.addEventListener('click', (e) => {
+                    const productId = e.currentTarget.dataset.productId;
+                    handleAddToCart(productId);
+                    flyToCartAnimation(modalMainImage);
+                    closeProductModal();
+                });
+            };
+            
+            // =============================================
+            //                SEARCH LOGIC
+            // =============================================
             
             const performSearch = () => {
                 const query = searchInput.value.toLowerCase().trim();
@@ -1356,19 +2140,20 @@
                     searchNoResults.style.display = 'none';
                     return;
                 }
-
-                const results = PRODUCT_DATABASE.filter(item => 
+                
+                const results = ALL_PRODUCTS.filter(item => 
                     item.name.toLowerCase().includes(query) || 
+                    item.id.toLowerCase().includes(query) ||
                     item.description.toLowerCase().includes(query) ||
-                    item.longDescription.toLowerCase().includes(query)
-                );
+                    item.tags.some(tag => tag.includes(query))
+                ).slice(0, 10);
 
                 if (results.length > 0) {
                     searchResultsList.innerHTML = results.map(item => `
                         <li class="search-result-item">
-                            <a href="#${item.category}" data-product-id="${item.id}">
+                            <a href="#${item.category.toLowerCase()}" data-product-id="${item.id}">
                                 <div class="title">${item.name}</div>
-                                <div class="context">${CATEGORIES[item.category]}</div>
+                                <div class="context">${item.category}</div>
                             </a>
                         </li>
                     `).join('');
@@ -1379,36 +2164,63 @@
                 }
             };
             
-            const setupSearch = () => {
-                searchInput.addEventListener('input', performSearch);
-                searchResultsList.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const link = e.target.closest('a');
-                    if (!link) return;
+            const handleSearchResultClick = (e) => {
+                e.preventDefault();
+                const link = e.target.closest('a');
+                if (!link) return;
+                
+                const productId = link.dataset.productId;
+                const targetElement = getEl(`.product-card[data-product-id="${productId}"]`);
+
+                if(targetElement) {
+                    searchOverlay.classList.remove('active');
+                    document.body.classList.remove('modal-open');
                     
-                    const productId = link.dataset.productId;
-                    openProductModal(productId);
-                    // Close search overlay after clicking
-                    toggleDrawer(searchOverlay, { classList: { toggle: ()=>{} } }); 
-                });
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    targetElement.classList.add('search-highlight');
+                    setTimeout(() => {
+                        targetElement.classList.remove('search-highlight');
+                    }, 2500);
+                }
             };
 
-            // ... [End of copied/adapted logic] ...
+            const setupSearch = () => {
+                searchInput.addEventListener('input', performSearch);
+                searchResultsList.addEventListener('click', handleSearchResultClick);
+            };
+
+            // =============================================
+            //             SCROLL ANIMATIONS
+            // =============================================
+            
+            const setupScrollAnimations = () => {
+                const observer = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                getAllEl('.scroll-animate').forEach(el => observer.observe(el));
+            };
 
             // =============================================
             //                 INITIALIZATION
             // =============================================
             
             const init = () => {
-                injectReusableHTML(); // Load header etc.
-                createCategorySections();
-                applyFiltersAndView();
-                setupEventListeners();
-                
-                // Init shared components
-                // setupHeaderAndOverlays(); // This needs to be written out fully
+                setupHeader();
+                loadCartFromLocalStorage();
+                setupCart();
+                renderProducts();
+                setupSidebarAndFilters();
+                setupProductInteractions();
+                setupModal();
                 setupSearch();
-                // setupCart(); // This needs to be written out fully
+                setupScrollAnimations();
             };
 
             init();
