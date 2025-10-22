@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Gerenciamento de Produtos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #00529B;
+            --color-primary-dark: #003F7A;
+            --color-text-primary: #1f2937;
+            --color-text-secondary: #4b5563;
+            --color-background-light: #f3f4f6;
+            --color-white: #ffffff;
+            --color-error: #dc2626;
+            --color-success: #16a34a;
+            --font-family-sans: "Poppins", sans-serif;
+        }
+        body {
+            font-family: var(--font-family-sans);
+            background-color: var(--color-background-light);
+            color: var(--color-text-primary);
+            margin: 0;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--color-white);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: var(--color-primary-dark);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--color-background-light);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 0.875rem;
+        }
+        .btn-primary { background-color: var(--color-primary); color: var(--color-white); }
+        .btn-primary:hover { background-color: var(--color-primary-dark); }
+        .btn-danger { background-color: var(--color-error); color: var(--color-white); }
+        .btn-secondary { background-color: var(--color-text-secondary); color: var(--color-white); }
+        
+        #product-form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            padding: 2rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            #product-form { grid-template-columns: repeat(2, 1fr); }
+            .form-group.full-width { grid-column: 1 / -1; }
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+        }
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .form-group small {
+            color: var(--color-text-secondary);
+            font-size: 0.8rem;
+        }
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+        #product-list-container {
+            margin-top: 2rem;
+        }
+        .product-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s;
+        }
+        .product-item:nth-child(odd) { background-color: var(--color-background-light); }
+        .product-item:hover { background-color: #e5e7eb; }
+        .product-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 0.375rem;
+        }
+        .product-info { flex-grow: 1; }
+        .product-info h3 { margin: 0; font-size: 1.1rem; }
+        .product-info p { margin: 0; color: var(--color-text-secondary); font-size: 0.85rem; }
+        .product-actions .btn { padding: 0.5rem 1rem; }
+        
+        #loader { display: none; text-align: center; padding: 2rem; }
+        #admin-content { display: none; }
+    </style>
+</head>
+<body>
+    <div id="loader"><p>Carregando...</p></div>
+
+    <div id="admin-content">
+        <div class="container">
+            <div class="header">
+                <h1>Gerenciamento de Produtos</h1>
+                <button id="show-form-btn" class="btn btn-primary">Adicionar Novo Produto</button>
+            </div>
+
+            <section id="form-container" style="display:none;">
+                <h2 id="form-title">Adicionar Novo Produto</h2>
+                <form id="product-form">
+                    <input type="hidden" id="productId">
+                    <div class="form-group">
+                        <label for="name">Nome do Produto</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ref">Referência (REF)</label>
+                        <input type="text" id="ref" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="categories">Categorias</label>
+                        <input type="text" id="categories" placeholder="Vestimentas, Calças, Brim" required>
+                        <small>Separar por vírgulas.</small>
+                    </div>
+                     <div class="form-group">
+                        <label for="brand">Marca</label>
+                        <input type="text" id="brand" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="image">Imagem Principal</label>
+                        <input type="file" id="image" accept="image/*">
+                        <small>Deixe em branco se não quiser alterar a imagem atual ao editar.</small>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="description">Descrição</label>
+                        <textarea id="description" required></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="features">Características</label>
+                        <textarea id="features" placeholder="Característica 1&#10;Característica 2" required></textarea>
+                        <small>Uma característica por linha.</small>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Tags Especiais</label>
+                        <div id="tags-container">
+                            <!-- Checkboxes serão inseridos aqui via JS -->
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <h3>Variantes de Cor</h3>
+                        <div id="variants-container">
+                            <!-- Campos de variantes serão inseridos aqui -->
+                        </div>
+                        <button type="button" id="add-variant-btn" class="btn btn-secondary" style="margin-top: 1rem;">Adicionar Cor</button>
+                    </div>
+                    <div class="form-actions full-width">
+                        <button type="button" id="cancel-btn" class="btn btn-secondary">Cancelar</button>
+                        <button type="submit" id="save-btn" class="btn btn-primary">Salvar Produto</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="product-list-container">
+                <h2>Produtos Cadastrados</h2>
+                <div id="product-list"></div>
+            </section>
+        </div>
+    </div>
+
+    <script type="module">
+        import { db, storage, firebaseConfig } from './firebase-config.js';
+        import { collection, getDocs, doc, setDoc, addDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+        import { ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-storage.js";
+
+        const ADMIN_PASSWORD = "Lucas.b1509"; // Mude esta senha!
+
+        const loader = document.getElementById('loader');
+        const adminContent = document.getElementById('admin-content');
+        const productForm = document.getElementById('product-form');
+        const productList = document.getElementById('product-list');
+        const showFormBtn = document.getElementById('show-form-btn');
+        const formContainer = document.getElementById('form-container');
+        const cancelBtn = document.getElementById('cancel-btn');
+        const formTitle = document.getElementById('form-title');
+        const saveBtn = document.getElementById('save-btn');
+        
+        const tagsContainer = document.getElementById('tags-container');
+        const availableTags = ['mais-vendido', 'novo', 'promocao', 'antichamas', 'nr10', 'soldador', 'uv'];
+        tagsContainer.innerHTML = availableTags.map(tag => `
+            <label style="margin-right: 1rem; font-weight: normal;">
+                <input type="checkbox" name="tags" value="${tag}"> ${tag.charAt(0).toUpperCase() + tag.slice(1)}
+            </label>
+        `).join('');
+
+        const variantsContainer = document.getElementById('variants-container');
+        const addVariantBtn = document.getElementById('add-variant-btn');
+
+        let variantCounter = 0;
+        
+        function addVariantField(variant = {}) {
+            variantCounter++;
+            const variantDiv = document.createElement('div');
+            variantDiv.className = 'variant-field-group';
+            variantDiv.style.cssText = 'display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; border: 1px solid #ccc; padding: 1rem; margin-top: 1rem; border-radius: 0.5rem;';
+            variantDiv.innerHTML = `
+                <input type="hidden" class="variant-image-url" value="${variant.image || ''}">
+                <div>
+                    <label>Nome da Cor</label>
+                    <input type="text" class="variant-colorName" value="${variant.colorName || ''}" required>
+                </div>
+                <div>
+                    <label>Valor da Cor (Hex)</label>
+                    <input type="text" class="variant-colorValue" value="${variant.colorValue || ''}" placeholder="#000080" required>
+                </div>
+                <div>
+                    <label>Imagem da Variante</label>
+                    <input type="file" class="variant-image" accept="image/*">
+                    <small>${variant.image ? 'Nova imagem irá substituir a atual' : ''}</small>
+                </div>
+                <button type="button" class="btn btn-danger remove-variant-btn" style="align-self: end;">Remover</button>
+            `;
+            variantsContainer.appendChild(variantDiv);
+        }
+        
+        addVariantBtn.addEventListener('click', () => addVariantField());
+        variantsContainer.addEventListener('click', e => {
+            if (e.target.classList.contains('remove-variant-btn')) {
+                e.target.closest('.variant-field-group').remove();
+            }
+        });
+
+        function checkFirebaseConfig() {
+            if (!firebaseConfig || firebaseConfig.apiKey === "YOUR_API_KEY" || !firebaseConfig.projectId || firebaseConfig.projectId === "YOUR_PROJECT_ID") {
+                document.body.innerHTML = `
+                    <div style="padding: 2rem; text-align: center; font-family: 'Poppins', sans-serif; background-color: #fff1f2; border: 1px solid #fecaca; border-radius: 8px; max-width: 600px; margin: 4rem auto; color: #1f2937;">
+                        <h1 style="color: #be123c; font-size: 1.5rem;">Ação Necessária: Configure o Firebase</h1>
+                        <p style="line-height: 1.6; margin-top: 1rem;">
+                            O painel de administração não conseguiu se conectar ao banco de dados porque o arquivo de configuração não foi preenchido.
+                        </p>
+                        <p style="line-height: 1.6; margin-top: 1.5rem;">
+                            <strong>Como resolver:</strong>
+                        </p>
+                        <ol style="text-align: left; display: inline-block; margin-top: 0.5rem; padding-left: 1.5rem;">
+                            <li style="margin-bottom: 0.5rem;">Abra o arquivo <strong>firebase-config.js</strong> no seu projeto.</li>
+                            <li>Substitua os valores de exemplo (como "YOUR_API_KEY") pelas credenciais reais do seu projeto Firebase.</li>
+                        </ol>
+                        <p style="line-height: 1.6; margin-top: 1.5rem;">
+                            Após salvar a alteração, atualize esta página.
+                        </p>
+                    </div>
+                `;
+                return false;
+            }
+            return true;
+        }
+
+        function checkAuth() {
+            const password = prompt("Por favor, digite a senha de administrador:");
+            if (password === ADMIN_PASSWORD) {
+                adminContent.style.display = 'block';
+                loader.style.display = 'none';
+                loadProducts();
+            } else {
+                alert("Senha incorreta!");
+                document.body.innerHTML = '<h1>Acesso Negado</h1>';
+            }
+        }
+
+        async function loadProducts() {
+            loader.style.display = 'block';
+            productList.innerHTML = '';
+            try {
+                const querySnapshot = await getDocs(collection(db, "products"));
+                if (querySnapshot.empty) {
+                    productList.innerHTML = "<p>Nenhum produto cadastrado.</p>";
+                    return;
+                }
+                querySnapshot.forEach((doc) => {
+                    const product = doc.data();
+                    const mainImage = product.variants && product.variants.length > 0 ? product.variants[0].image : product.image;
+                    productList.innerHTML += `
+                        <div class="product-item">
+                            <img src="${mainImage || 'https://placehold.co/60x60'}" alt="${product.name}">
+                            <div class="product-info">
+                                <h3>${product.name}</h3>
+                                <p>ID: ${doc.id} | REF: ${product.ref}</p>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn btn-secondary edit-btn" data-id="${doc.id}">Editar</button>
+                                <button class="btn btn-danger delete-btn" data-id="${doc.id}">Excluir</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (error) {
+                console.error("Erro ao carregar produtos: ", error);
+                alert("Falha ao carregar produtos.");
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+
+        function toggleForm(show = true) {
+            formContainer.style.display = show ? 'block' : 'none';
+            showFormBtn.style.display = show ? 'none' : 'block';
+            if (!show) {
+                productForm.reset();
+                document.getElementById('productId').value = '';
+                variantsContainer.innerHTML = '';
+                formTitle.textContent = 'Adicionar Novo Produto';
+            }
+        }
+
+        async function uploadFile(file) {
+            if (!file) return null;
+            const storageRef = ref(storage, `product_images/${Date.now()}_${file.name}`);
+            await uploadBytes(storageRef, file);
+            return await getDownloadURL(storageRef);
+        }
+
+        productForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Salvando...';
+
+            try {
+                const productId = document.getElementById('productId').value;
+                const imageFile = document.getElementById('image').files[0];
+                const imageUrl = await uploadFile(imageFile);
+
+                const selectedTags = Array.from(document.querySelectorAll('input[name="tags"]:checked')).map(cb => cb.value);
+
+                const variantPromises = Array.from(variantsContainer.querySelectorAll('.variant-field-group')).map(async group => {
+                    const variantImageFile = group.querySelector('.variant-image').files[0];
+                    const existingImageUrl = group.querySelector('.variant-image-url').value;
+                    const variantImageUrl = await uploadFile(variantImageFile);
+                    return {
+                        colorName: group.querySelector('.variant-colorName').value,
+                        colorValue: group.querySelector('.variant-colorValue').value,
+                        image: variantImageUrl || existingImageUrl,
+                    };
+                });
+                
+                const variants = await Promise.all(variantPromises);
+                
+                const productData = {
+                    name: document.getElementById('name').value,
+                    ref: document.getElementById('ref').value,
+                    categories: document.getElementById('categories').value.split(',').map(s => s.trim()),
+                    brand: document.getElementById('brand').value,
+                    description: document.getElementById('description').value,
+                    features: document.getElementById('features').value.split('\n').map(s => s.trim()),
+                    tags: selectedTags,
+                    variants: variants,
+                    updatedAt: serverTimestamp()
+                };
+                
+                // Set the main image from the first variant if it exists
+                if(variants.length > 0) {
+                    productData.image = variants[0].image;
+                } else if(imageUrl) { // Or from the main image upload
+                    productData.image = imageUrl;
+                }
+                
+                if (productId) {
+                    // Update existing
+                    const productRef = doc(db, 'products', productId);
+                    await setDoc(productRef, productData, { merge: true });
+                    alert('Produto atualizado com sucesso!');
+                } else {
+                    // Create new
+                    productData.createdAt = serverTimestamp();
+                    await addDoc(collection(db, 'products'), productData);
+                    alert('Produto salvo com sucesso!');
+                }
+                
+                toggleForm(false);
+                loadProducts();
+            } catch (error) {
+                console.error("Erro ao salvar produto: ", error);
+                alert("Falha ao salvar produto.");
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Salvar Produto';
+            }
+        });
+
+        productList.addEventListener('click', async (e) => {
+            const id = e.target.dataset.id;
+            if (e.target.classList.contains('delete-btn')) {
+                if (confirm('Tem certeza que deseja excluir este produto? Esta ação não pode ser desfeita.')) {
+                    try {
+                        // TODO: Also delete images from storage
+                        await deleteDoc(doc(db, "products", id));
+                        alert('Produto excluído!');
+                        loadProducts();
+                    } catch (error) {
+                        console.error("Erro ao excluir: ", error);
+                        alert("Falha ao excluir produto.");
+                    }
+                }
+            } else if (e.target.classList.contains('edit-btn')) {
+                const docRef = doc(db, 'products', id);
+                const docSnap = await getDocs(collection(db, "products")).then(snapshot => snapshot.docs.find(doc => doc.id === id));
+
+                if (docSnap.exists()) {
+                    const product = docSnap.data();
+                    formTitle.textContent = 'Editar Produto';
+                    document.getElementById('productId').value = docSnap.id;
+                    document.getElementById('name').value = product.name;
+                    document.getElementById('ref').value = product.ref;
+                    document.getElementById('categories').value = product.categories.join(', ');
+                    document.getElementById('brand').value = product.brand;
+                    document.getElementById('description').value = product.description;
+                    document.getElementById('features').value = product.features.join('\n');
+                    
+                    document.querySelectorAll('input[name="tags"]').forEach(cb => {
+                        cb.checked = product.tags.includes(cb.value);
+                    });
+
+                    variantsContainer.innerHTML = '';
+                    if (product.variants) {
+                        product.variants.forEach(addVariantField);
+                    }
+                    
+                    toggleForm(true);
+                    window.scrollTo(0, 0);
+                }
+            }
+        });
+
+        showFormBtn.addEventListener('click', () => toggleForm(true));
+        cancelBtn.addEventListener('click', () => toggleForm(false));
+
+        // Start
+        function startAdminPanel() {
+            if (checkFirebaseConfig()) {
+                checkAuth();
+            }
+        }
+        startAdminPanel();
+    </script>
+</body>
+</html>
